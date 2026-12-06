@@ -17,8 +17,8 @@ abstract: >-
   A JuMP and QUBODrivers integration for LANL's QuantumAnnealing.jl simulator.
 repository-code: "https://github.com/JuliaQUBO/QuantumAnnealingInterface.jl"
 license: MIT
-version: "0.2.1"
-date-released: "2026-07-21"
+version: "0.2.2"
+date-released: "2026-12-05"
 doi: "10.5281/zenodo.20434507"
 identifiers:
   - type: doi
