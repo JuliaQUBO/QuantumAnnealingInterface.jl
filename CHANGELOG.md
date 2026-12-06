@@ -2,8 +2,18 @@
 
 ## Unreleased
 
-- Add Zenodo citation metadata, wrapper/upstream citation guidance, and a
-  release-time archive verification checklist.
+## v0.2.2 - 2026-12-05
+
+- No breaking changes.
+- Guard transitive `CSV` resolution to `0.10.15, 1` so co-installation with
+  `DataFrames >= 1.8` / `QUBOLib` (`InlineStrings 2`) cannot downgrade `CSV`
+  below `0.10.15` into `CSV 0.9.4` (which fails module initialization on
+  Julia 1.11+).
+- Support `LinearSolve 5.0` while retaining compatibility with `LinearSolve 3.82`
+  and `4.2`.
+- Add Zenodo citation metadata (`CITATION.cff`), wrapper/upstream citation
+  guidance, and a release-time archive verification checklist.
+- Update GitHub Actions and Dependabot maintenance workflows.
 
 ## v0.2.1 - 2026-07-21
 

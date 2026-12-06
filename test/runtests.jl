@@ -75,11 +75,17 @@ end
     deps = project["deps"]
     compat = project["compat"]
     linearsolve_compat = _compat_entries(compat["LinearSolve"])
+    csv_compat = _compat_entries(compat["CSV"])
 
     @test "0.6.1" in _compat_entries(compat["QUBODrivers"])
+    @test haskey(deps, "CSV")
+    @test "0.10.15" in csv_compat
+    @test "1" in csv_compat
+    @test all(entry -> !startswith(entry, "="), csv_compat)
     @test haskey(deps, "LinearSolve")
     @test "3.82" in linearsolve_compat
     @test "4.2" in linearsolve_compat
+    @test "5.0" in linearsolve_compat
     @test all(entry -> !startswith(entry, "="), linearsolve_compat)
     @test haskey(deps, "Random")
 end

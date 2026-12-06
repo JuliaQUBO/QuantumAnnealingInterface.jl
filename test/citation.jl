@@ -10,22 +10,26 @@
     has_readme(needle) = occursin(needle, readme)
     has_checklist(needle) = occursin(needle, checklist)
 
-    concept_doi   = "10.5281/zenodo.20434507"
-    ecosystem_doi = "10.1080/10556788.2026.2702926"
-    version       = string(project["version"])
-    version_doi   = match(r"value:\s*\"(10\.5281/zenodo\.\d+)\"", citation)[1]
+    concept_doi      = "10.5281/zenodo.20434507"
+    ecosystem_doi    = "10.1080/10556788.2026.2702926"
+    version          = string(project["version"])
+    version_doi      = match(r"value:\s*\"(10\.5281/zenodo\.\d+)\"", citation)[1]
+    archived_match   = match(r"description:\s*\"Zenodo DOI for version (\d+\.\d+\.\d+)\"", citation)
+    @test archived_match !== nothing
+    archived_version = archived_match === nothing ? "" : String(archived_match[1])
 
     @test has_citation("doi: \"$concept_doi\"")
     @test has_citation("version: \"$version\"")
     @test version_doi != concept_doi
-    @test has_citation("Zenodo DOI for version $version")
+    @test !isempty(archived_version) && VersionNumber(archived_version) <= VersionNumber(version)
+    @test has_citation("Zenodo DOI for version $archived_version")
     @test has_citation("https://arxiv.org/abs/2404.14501")
     @test has_citation("doi: \"$ecosystem_doi\"")
 
     @test has_readme("badge/DOI/$concept_doi.svg")
     @test has_readme("doi.org/$concept_doi")
     @test has_readme("doi.org/$version_doi")
-    @test has_readme("`v$version`")
+    @test has_readme("`v$archived_version`")
     @test has_readme("https://arxiv.org/abs/2404.14501")
     @test has_readme("doi.org/$ecosystem_doi")
     @test has_readme(".github/RELEASE_CHECKLIST.md")
