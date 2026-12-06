@@ -22,8 +22,8 @@ date-released: "2026-12-05"
 doi: "10.5281/zenodo.20434507"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.21480962"
-    description: "Zenodo DOI for version 0.2.1"
+    value: "10.5281/zenodo.24886723"
+    description: "Zenodo DOI for version 0.2.2"
 keywords:
   - Julia
   - quantum annealing

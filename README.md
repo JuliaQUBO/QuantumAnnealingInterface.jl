@@ -44,8 +44,8 @@ is the evergreen software identifier and resolves to the latest archived
 release. Citation metadata is available in [`CITATION.cff`](CITATION.cff).
 
 For exact-version reproducibility, cite the corresponding Zenodo version DOI.
-The archive for `v0.2.1` is
-[10.5281/zenodo.21480962](https://doi.org/10.5281/zenodo.21480962).
+The archive for `v0.2.2` is
+[10.5281/zenodo.24886723](https://doi.org/10.5281/zenodo.24886723).
 
 The simulation engine is the separate LANL
 [`QuantumAnnealing.jl`](https://github.com/lanl-ansi/QuantumAnnealing.jl)
